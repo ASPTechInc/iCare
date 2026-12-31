@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026-2027 ASPTechnologies Incorporation
+# SPDX-License-Identifier: MIT
+
+# Private data: must never end up inside an image
+.env
+.env.*
+db.sqlite3*
+media/
+backups/
+*.backup
+
+# Not needed to run the website
+.git
+.venv
+node_modules
+**/__pycache__
+.ruff_cache
+.coverage
+htmlcov

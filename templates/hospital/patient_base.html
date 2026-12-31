@@ -1,16 +1,14 @@
 <!DOCTYPE html>
 {% load static %}
+{# The sidebar, top bar and footer around every page for approved patients. Pages fill in the "content" block. #}
 <html lang="en">
 
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Patient Base | iCare</title>
 
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+  {% include "hospital/bootstrap.html" %}
 
 
 
@@ -61,26 +59,9 @@
       text-decoration: none;
     }
 
-    .fa-facebook {
-      background: #3B5998;
-      color: white;
-      margin-top: 30px;
-    }
 
-    .fa-whatsapp {
-      background: #25d366;
-      color: white;
-    }
 
-    .fa-twitter {
-      background: #55ACEE;
-      color: white;
-    }
 
-    .fa-instagram {
-      background: #125688;
-      color: white;
-    }
 
     p {
       text-align: center;
@@ -95,6 +76,8 @@
     }
     main {
       position: relative;
+      /* Room for the fixed navbar */
+      padding-top: 40px;
       height: 100vh;
     }
 
@@ -103,7 +86,7 @@
       height: 100vh;
       width: 240px;
       position: fixed;
-      top: 0px;
+      top: 56px;
       left: 0;
       z-index: 5;
       outline: none;
@@ -140,16 +123,16 @@
       cursor: pointer;
     }
     .menu ul li.icon-dashboard {
-      background-image: url("http://www.entypo.com/images//gauge.svg");
+      background-image: url("{% static 'images/icons/gauge.svg' %}");
     }
     .menu ul li.icon-customers {
-      background-image: url("http://www.entypo.com/images//briefcase.svg");
+      background-image: url("{% static 'images/icons/briefcase.svg' %}");
     }
     .menu ul li.icon-users {
-      background-image: url("http://www.entypo.com/images//users.svg");
+      background-image: url("{% static 'images/icons/users.svg' %}");
     }
     .menu ul li.icon-calendar {
-      background-image: url("http://www.entypo.com/images//calendar.svg");
+      background-image: url("{% static 'images/icons/calendar.svg' %}");
     }
 
     .menu ul li:hover {
@@ -158,7 +141,7 @@
     .menu ul li:focus {
       outline: none;
     }
-    @media screen and (max-width: 900px) and (min-width: 400px) {
+    @media screen and (max-width: 900px) and (min-width: 601px) {
       body {
         padding-left: 90px;
       }
@@ -222,7 +205,7 @@
         transform: translate3d(0px, -50%, 0);
       }
     }
-    @media screen and (max-width: 400px) {
+    @media screen and (max-width: 600px) {
       body {
         padding-left: 0;
       }
@@ -276,7 +259,7 @@
   <nav class="menu" tabindex="0">
     <div class="smartphone-menu-trigger"></div>
     <header class="avatar">
-      <img src="{% static patient.profile_pic.url %}" alt="Profile Pic" />
+      <img src="{{ patient.picture_url }}" alt="Profile Pic" />
       <br><br>
       <h6>Patient</h6>
       <h2>{{request.user.first_name}}</h2>
@@ -293,15 +276,19 @@
     <!-- nav start -->
     <div class="bs-example">
       <nav class="navbar navbar-expand-md  navbar-dark fixed-top" style="background:#337AB7;">
+        <div class="container-fluid">
         <a href="/patient-dashboard" class="navbar-brand">iCare</a>
-        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
-          <div class="navbar-nav" style=" margin-left: 90%;">
+          <div class="navbar-nav" style=" margin-left: auto;">
 
-            <a href="/logout" class="nav-item nav-link">Logout</a>
+            <a href="{% url 'my-account' %}" class="nav-item nav-link text-nowrap">My account</a>
+            <a href="{% url 'settings' %}" class="nav-item nav-link">Settings</a>
+            <form method="post" action="/logout">{% csrf_token %}<button type="submit" class="nav-item nav-link btn btn-link">Logout</button></form>
           </div>
+        </div>
         </div>
       </nav>
     </div>
@@ -314,28 +301,21 @@
     <br><br><br><br><br><br><br>
     <footer>
       <p>
-        <a id="ftr" href="https://facebook.com/sumit.luv/" class="fa fa-facebook"></a>
-        <a id="ftr" href="https://api.whatsapp.com/send?phone=919572181024&text=Hello%20Sumit.%0d%0aHow%20are%20you%20%3f%0d%0aI%20came%20from%20your%20website.&source=&data=#" class="fa fa-whatsapp"></a>
-        <a id="ftr" href="https://instagram.com/sumit.luv" class="fa fa-instagram"></a>
-        <a id="ftr" href="https://twitter.com/Sherida101" class="fa fa-twitter"></a>
+        <a href="{{ developer_url }}" class="fa fa-github" style="color:#ffffff;" aria-label="ASPTechInc, the developer, on GitHub" title="ASPTechInc on GitHub"></a>
       </p>
       <br>
       <div class="container">
         <div class="row">
           <div class="col-md-12 col-sm-12">
             <div style="color:#ffffff;" class="wow fadeInUp footer-copyright">
-              <p>Copyright &copy; 2021 ASPTech Inc. </p>
+              <p>Copyright &copy; 2021-2027 ASPTechnologies Incorporation </p>
+              <p><a href="{% url 'settings' %}" style="color:#ffffff;">Settings and about</a></p>
             </div>
           </div>
         </div>
       </div>
     </footer>
   </main>
-  <!--
-  Developed By : Sherida Providence
-GitHub: https://github.com/Sherida101
-YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
-  -->
 
 </body>
 

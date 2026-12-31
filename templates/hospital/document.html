@@ -1,0 +1,9 @@
+{% extends base_template %}
+
+{% block content %}
+<br><br><br>
+<div class="container text-page pb-4">
+  <p><a href="{% url 'settings' %}">Settings and about</a></p>
+  {{ html }}
+</div>
+{% endblock content %}

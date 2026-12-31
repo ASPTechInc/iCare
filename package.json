@@ -1,0 +1,35 @@
+{
+  "name": "icare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Developer tools (git hooks and formatting) for iCare, a hospital management website written in Python",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ASPTechInc/iCare.git"
+  },
+  "scripts": {
+    "prepare": "husky || true",
+    "start": "sh scripts/python.sh manage.py runserver",
+    "check": "sh scripts/python.sh manage.py check && sh scripts/python.sh manage.py makemigrations --check --dry-run",
+    "lint": "sh scripts/python.sh -m ruff check . && sh scripts/python.sh -m ruff format --check .",
+    "lint:fix": "sh scripts/python.sh -m ruff check --fix . && sh scripts/python.sh -m ruff format .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "licenses": "bash scripts/foss_audit.sh",
+    "test": "sh scripts/python.sh manage.py test",
+    "verify": "npm run format:check && npm run lint && npm run check && npm run licenses && npm test"
+  },
+  "lint-staged": {
+    "*.py": [
+      "sh scripts/python.sh -m ruff check --fix",
+      "sh scripts/python.sh -m ruff format"
+    ],
+    "*.{js,json,yml,yaml}": "prettier --write"
+  },
+  "devDependencies": {
+    "husky": "9.1.7",
+    "lint-staged": "17.7.1",
+    "prettier": "3.10.3"
+  }
+}

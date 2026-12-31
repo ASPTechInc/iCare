@@ -1,0 +1,43 @@
+{% extends base_template %}
+{% load widget_tweaks %}
+
+{% block content %}
+<br><br>
+<div class="container">
+  {% include "hospital/messages.html" %}
+  {% if password_changed %}<div class="alert alert-success" role="status">Your password has been changed.</div>{% endif %}
+  <div class="card border-primary mb-3">
+    <div class="card-header text-bg-primary"><h1 class="h6 card-title mb-0">My account</h1></div>
+    <div class="card-body">
+      <p class="text-start">You are logged in as <strong>{{ request.user.username }}</strong>.</p>
+      <a class="btn btn-primary" href="{% url 'change-password' %}">Change password</a>
+    </div>
+  </div>
+  <div class="card border-primary mb-3">
+    <div class="card-header text-bg-primary"><h2 class="h6 card-title mb-0">Appointment reminders</h2></div>
+    <form method="post" class="card-body">
+      {% csrf_token %}
+      {% include "hospital/form_errors.html" with form=email_form %}
+      <p class="text-start">Your dashboard shows the appointments of the next seven days. {% if sends_email %}Add your email address to
+        also get a reminder {{ reminder_hours }} hours before each one. Leave it empty for no emails.{% else %}This website does not send emails yet, but you can
+        already add your address.{% endif %} You can also add an appointment to your calendar from the appointment list.</p>
+      <label class="form-label" for="{{ email_form.email.id_for_label }}">Email address</label>
+      <div class="mb-2">{% render_field email_form.email class="form-control" autocomplete="email" %}</div>
+      <button type="submit" class="btn btn-primary w-auto">Save</button>
+    </form>
+  </div>
+  <div class="card border-primary mb-3">
+    <div class="card-header text-bg-primary"><h2 class="h6 card-title mb-0">My data</h2></div>
+    <div class="card-body">
+      <p class="text-start">Your data belongs to you. Download a copy of what this hospital's website stores about you, as a JSON
+        file that other programs can read. It does not include your password.</p>
+      <a class="btn btn-primary" href="{% url 'download-my-data' %}">Download my data</a>
+      {% if has_patient_record %}
+      <p class="text-start mt-3">Moving to another hospital or health application? Take your health record in the HL7 FHIR format, which many of
+        them can read.</p>
+      <a class="btn btn-primary" href="{% url 'download-my-fhir' %}">Download my health record (FHIR)</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock content %}

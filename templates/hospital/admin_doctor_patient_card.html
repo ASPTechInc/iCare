@@ -3,7 +3,6 @@
 <html>
 
 <head>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <style>
     .card {
       box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
@@ -38,7 +37,8 @@
 
     .grid-container {
       display: grid;
-      grid-template-columns: auto auto auto;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
       padding: 10px;
     }
 
@@ -59,7 +59,7 @@
   <div class="grid-container">
     <div class="grid-item">
       <div class="card">
-        <img src="{% static "images/admin.png" %}" alt="John" style="width:100%">
+        <img src="{% static "images/admin.svg" %}" alt="Admin" style="width:100%">
         <p class="title">ADMIN</p>
         <p><button><a href="/adminclick">View</a></button></p>
       </div>
@@ -68,7 +68,7 @@
 
     <div class="grid-item">
       <div class="card">
-        <img src="{% static "images/doctor.png" %}" alt="John" style="width:100%">
+        <img src="{% static "images/doctor.svg" %}" alt="Doctor" style="width:100%">
         <p class="title">DOCTOR</p>
         <p><button><a href="/doctorclick">View</a></button></p>
       </div>
@@ -76,7 +76,7 @@
 
     <div class="grid-item">
       <div class="card">
-        <img src="{% static "images/patient.jpg" %}" alt="John" style="width:100%">
+        <img src="{% static "images/patient.svg" %}" alt="Patient" style="width:100%">
         <p class="title">PATIENT</p>
         <p><button><a href="/patientclick">View</a></button></p>
       </div>
@@ -84,9 +84,8 @@
 
   </div>
   <!--
-  Developed By : Sherida Providence
-GitHub: https://github.com/Sherida101
-YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
+  Developed By : ASPTechnologies Incorporation
+GitHub: https://github.com/ASPTechInc
   -->
 
 </body>

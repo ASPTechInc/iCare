@@ -21,7 +21,8 @@
     <form method="POST">
       <!-- Very Important csrf Token -->
       {% csrf_token %}
-      <div class="form-group">
+  {% include "hospital/form_errors.html" with form=form %}
+      <div class="mb-3">
         <p>
         <h3>{{ form.as_p }}</h3>
         </p>
@@ -33,9 +34,8 @@
   {% include "hospital/footer.html" %}
 </body>
 <!--
-Developed By : Sherida Providence
-GitHub: https://github.com/Sherida101
-YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
+Developed By : ASPTechnologies Incorporation
+GitHub: https://github.com/ASPTechInc
 -->
 
 </html>

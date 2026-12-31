@@ -1,0 +1,13 @@
+Initial release of iCare!
+- Separate dashboards for admins, doctors and patients.
+- Admin approval for new doctors and patients.
+- Appointment times, approval and reminders.
+- PDF invoices in any currency.
+- Patient and doctor search.
+- Contact form.
+- Download your data.
+- No trackers and nothing loaded from other websites.
+- Light and dark themes.
+- Backup and import.
+- Settings page with what's new, privacy policy and licence.
+- HL7 FHIR and HL7 v2 records.

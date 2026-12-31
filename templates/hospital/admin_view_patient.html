@@ -3,9 +3,6 @@
 {%load static%}
 
 <head>
-  <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-  <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
-  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
 
   <style media="screen">
     a:link {
@@ -22,14 +19,13 @@
   </style>
 </head>
 <!--
-Developed By : Sherida Providence
-GitHub: https://github.com/Sherida101
-YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
+Developed By : ASPTechnologies Incorporation
+GitHub: https://github.com/ASPTechInc
 -->
 <div class="container">
-  <div class="panel panel-primary">
-    <div class="panel-heading">
-      <h6 class="panel-title">Patient</h6>
+  <div class="card border-primary mb-3">
+    <div class="card-header text-bg-primary">
+      <h6 class="card-title mb-0">Patient</h6>
     </div>
     <table class="table table-hover" id="dev-table">
       <thead>
@@ -46,21 +42,20 @@ YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
       {% for p in patients %}
       <tr>
         <td> {{p.get_name}}</td>
-        <td> <img src="{% static p.profile_pic.url %}" alt="Profile Pic" height="40px" width="40px" /></td>
+        <td> <img src="{{ p.picture_url }}" alt="Profile Pic" height="40px" width="40px" /></td>
         <td>{{p.symptoms}}</td>
         <td>{{p.mobile}}</td>
         <td>{{p.address}}</td>
-        <td><a class="btn btn-primary btn-xs" href="{% url 'update-patient' p.id  %}"><span class="glyphicon glyphicon-edit"></span></a></td>
-        <td><a class="btn btn-danger btn-xs" href="{% url 'delete-patient-from-hospital' p.id  %}"><span class="glyphicon glyphicon-trash"></span></a></td>
+        <td><a class="btn btn-primary btn-sm" href="{% url 'update-patient' p.id  %}"><i class="fa fa-pencil-square-o table-icon"></i></a></td>
+        <td>{% url 'delete-patient-from-hospital' p.id as action %}{% include "hospital/post_button.html" with style="btn-danger" icon="fa-trash" label="Delete" confirm="Delete this permanently?" %}</td>
       </tr>
       {% endfor %}
     </table>
   </div>
 </div>
 <!--
-Developed By : Sherida Providence
-GitHub: https://github.com/Sherida101
-YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
+Developed By : ASPTechnologies Incorporation
+GitHub: https://github.com/ASPTechInc
 -->
 
 {% endblock content %}

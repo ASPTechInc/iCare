@@ -1,0 +1,37 @@
+{% extends base_template %}
+
+{% block content %}
+<br><br><br>
+<div class="container text-page pb-4">
+  <p><a href="{% url 'settings' %}">Settings and about</a></p>
+  <h1 class="h2">Licence</h1>
+  <p class="text-start">This website runs on iCare, which is free and open source software under the MIT Licence. You may use, study,
+    share and change it.</p>
+  <p class="text-start"><a class="btn btn-primary" href="{{ source_url }}">Get the source code</a></p>
+
+  <pre class="border rounded p-3">{{ licence }}</pre>
+
+  <h2 class="h4 mt-4">Your privacy</h2>
+  <p class="text-start">Pages load everything from this website: no trackers, adverts or styles, fonts and scripts from other companies.
+    Logged-in users can <a href="{% url 'my-account' %}">download their data</a>.</p>
+
+  <h2 class="h4 mt-4">Built with</h2>
+  <div class="table-responsive">
+    <table class="table">
+      <thead><tr><th scope="col">Project</th><th scope="col">Used for</th><th scope="col">Licence</th></tr></thead>
+      <tbody>
+        <tr><td>Hospital Management by sumit kumar (github.com/sumitkumar1503/hospitalmanagement)</td><td>The project iCare is based on</td><td>MIT</td></tr>
+        <tr><td>Django</td><td>Website framework</td><td>BSD-3-Clause</td></tr>
+        <tr><td>django-widget-tweaks</td><td>Form fields</td><td>MIT</td></tr>
+        <tr><td>xhtml2pdf</td><td>PDF invoices</td><td>Apache-2.0</td></tr>
+        <tr><td>Babel</td><td>Currencies</td><td>BSD-3-Clause</td></tr>
+        <tr><td>Python-Markdown</td><td>Shows the documents on this website</td><td>BSD-3-Clause</td></tr>
+        <tr><td>Pillow</td><td>Profile pictures</td><td>MIT-CMU</td></tr>
+        <tr><td>Bootstrap</td><td>Page styles</td><td>MIT</td></tr>
+        <tr><td>Font Awesome Free</td><td>Icons</td><td>CC-BY-4.0, OFL-1.1 and MIT</td></tr>
+        <tr><td>Noto Sans</td><td>Text in PDF invoices</td><td>OFL-1.1</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock content %}

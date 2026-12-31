@@ -3,9 +3,6 @@
 {%load static%}
 
 <head>
-  <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-  <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
-  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
 
   <style media="screen">
     a:link {
@@ -22,14 +19,13 @@
   </style>
 </head>
 <!--
-Developed By : Sherida Providence
-GitHub: https://github.com/Sherida101
-YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
+Developed By : ASPTechnologies Incorporation
+GitHub: https://github.com/ASPTechInc
 -->
 <div class="container">
-  <div class="panel panel-primary">
-    <div class="panel-heading">
-      <h6 class="panel-title">Your Appointments</h6>
+  <div class="card border-primary mb-3">
+    <div class="card-header text-bg-primary">
+      <h6 class="card-title mb-0">Your Appointments</h6>
     </div>
     <table class="table table-hover" id="dev-table">
       <thead>
@@ -39,26 +35,27 @@ YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
           <th>Description</th>
           <th>Mobile</th>
           <th>Address</th>
-          <th>Appointment Date</th>
+          <th>Date and time</th>
+          <th>Calendar</th>
         </tr>
       </thead>
       {% for a,p in appointments %}
       <tr>
         <td>{{a.patientName}}</td>
-        <td> <img src="{% static p.profile_pic.url %}" alt="Profile Pic" height="40px" width="40px" /></td>
+        <td> <img src="{{ p.picture_url }}" alt="Profile Pic" height="40px" width="40px" /></td>
         <td>{{a.description}}</td>
         <td>{{p.mobile}}</td>
         <td>{{p.address}}</td>
-        <td>{{a.appointmentDate}}</td>
+        <td>{{ a.startsAt|date:"j M Y, H:i"|default:"Not set" }}</td>
+        <td>{% if a.status and a.startsAt %}<a class="btn btn-outline-primary btn-sm w-auto" href="{% url 'appointment-calendar' a.id %}" style="color:var(--bs-link-color);" title="Add to calendar" aria-label="Add to calendar"><i class="fa fa-calendar table-icon" aria-hidden="true"></i></a>{% endif %}</td>
       </tr>
       {% endfor %}
     </table>
   </div>
 </div>
 <!--
-Developed By : Sherida Providence
-GitHub: https://github.com/Sherida101
-YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
+Developed By : ASPTechnologies Incorporation
+GitHub: https://github.com/ASPTechInc
 -->
 
 {% endblock content %}

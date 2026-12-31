@@ -1,9 +1,8 @@
 {% extends 'hospital/homebase.html' %}
 {% load static %}
 <!--
-Developed By : Sherida Providence
-GitHub: https://github.com/Sherida101
-YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
+Developed By : ASPTechnologies Incorporation
+GitHub: https://github.com/ASPTechInc
 -->
 
 
@@ -15,7 +14,7 @@ YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
     .jumbotron {
       margin-top: 0px;
       margin-bottom: 0px;
-      background-image: url('{% static "images/bg.jpg" %}');
+      background-image: url('{% static "images/bg.svg" %}');
       background-size: cover;
       background-repeat: no-repeat;
     }
@@ -33,7 +32,7 @@ YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
 
 
     .glow {
-      font-size: 50px;
+      font-size: clamp(28px, 5vw, 50px);
       color: white;
       text-align: center;
       -webkit-animation: glow 1s ease-in-out infinite alternate;
@@ -55,7 +54,7 @@ YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
 <br>
 <br>
 
-<div class="jumbotron" style="margin-bottom: 0px;margin-top: 0px;">
+<div class="jumbotron bg-body-secondary px-4 py-5" style="margin-bottom: 0px;margin-top: 0px;">
   <br>
   <h5 class="display-3 glow">The care you need. The compassion you deserve. Come to expect the best.</h5>
   <br><br><br><br><br>
@@ -73,9 +72,8 @@ YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
 {% include "hospital/admin_doctor_patient_card.html" %}
 <br><br><br>
 <!--
-Developed By : Sherida Providence
-GitHub: https://github.com/Sherida101
-YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
+Developed By : ASPTechnologies Incorporation
+GitHub: https://github.com/ASPTechInc
 -->
 
 {% endblock content %}

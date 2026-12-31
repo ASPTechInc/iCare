@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026-2027 ASPTechnologies Incorporation
+# SPDX-License-Identifier: MIT
+
+# Runs iCare on your computer: docker compose up
+# Then open http://127.0.0.1:8000/
+services:
+  web:
+    image: icare-web
+    build:
+      context: .
+      # Download packages over the computer's own connection, so building also works with a VPN on
+      network: host
+    init: true
+    # Linux only: if `id -u` does not print 1000, set ICARE_UID and ICARE_GID in .env
+    user: "${ICARE_UID:-1000}:${ICARE_GID:-1000}"
+    environment:
+      # Compose fills these in from the git-ignored .env file
+      ICARE_DEBUG: "${ICARE_DEBUG:-True}"
+      ICARE_SECRET_KEY: "${ICARE_SECRET_KEY:-}"
+      ICARE_ALLOWED_HOSTS: "${ICARE_ALLOWED_HOSTS:-}"
+    ports:
+      # Only this computer can open the site
+      - "127.0.0.1:${ICARE_PORT:-8000}:8000"
+    volumes:
+      # Use the project folder itself, so code changes show at once and the database is kept
+      - .:/app
+
+  # Emails appointment reminders. It does nothing until email is set up in .env.
+  reminders:
+    image: icare-web
+    init: true
+    depends_on:
+      - web
+    user: "${ICARE_UID:-1000}:${ICARE_GID:-1000}"
+    environment:
+      ICARE_DEBUG: "${ICARE_DEBUG:-True}"
+      ICARE_SECRET_KEY: "${ICARE_SECRET_KEY:-}"
+    volumes:
+      - .:/app
+    command: sh -c "while sleep 900; do python manage.py send_reminders; done"
+
+networks:
+  default:
+    driver_opts:
+      # Smaller packets than Docker's usual 1500, which VPNs often drop
+      com.docker.network.driver.mtu: "1280"

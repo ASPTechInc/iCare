@@ -1,4 +1,8 @@
-xhtml2pdf
-Django==3.0.5
-django-widget-tweaks==1.4.8
-sqlparse==0.3.1
+# Packages the website needs to run. Developer tools are in requirement-dev.txt.
+Babel==2.19.0
+Django==6.1.4
+django-widget-tweaks==1.7.0
+Markdown==3.11.5
+pillow==13.0.0
+sqlparse==0.6.1
+xhtml2pdf==0.2.29

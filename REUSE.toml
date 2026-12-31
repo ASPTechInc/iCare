@@ -1,0 +1,46 @@
+# Licensing information for files that cannot carry an SPDX header (JSON, images, store
+# metadata) or where a header would be noise (Markdown, config). Source files carry their
+# SPDX headers, which take precedence. See https://reuse.software and run `reuse lint` to check.
+version = 1
+SPDX-PackageName = "iCare"
+SPDX-PackageSupplier = "ASPTechnologies Incorporation"
+SPDX-PackageDownloadLocation = "https://github.com/ASPTechInc/iCare"
+
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = ["2021-2027 ASPTechnologies Incorporation"]
+SPDX-License-Identifier = "MIT"
+
+# The website is based on https://github.com/sumitkumar1503/hospitalmanagement (MIT)
+[[annotations]]
+path = ["hospital/**", "iCare/**", "templates/**", "static/**", "manage.py", "requirement.txt"]
+precedence = "closest"
+SPDX-FileCopyrightText = ["2020 sumit kumar", "2021-2027 ASPTechnologies Incorporation"]
+SPDX-License-Identifier = "MIT"
+
+# Libraries iCare serves itself, unchanged
+[[annotations]]
+path = "static/vendor/bootstrap/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2011-2026 The Bootstrap Authors"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "static/vendor/fontawesome/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2024 Fonticons, Inc. (https://fontawesome.com)"
+SPDX-License-Identifier = "CC-BY-4.0 AND OFL-1.1 AND MIT"
+
+# Font Awesome Free icons, changed to white
+[[annotations]]
+path = "static/images/icons/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2024 Fonticons, Inc. (https://fontawesome.com)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "static/vendor/noto/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2015-2020 Google LLC"
+SPDX-License-Identifier = "OFL-1.1"

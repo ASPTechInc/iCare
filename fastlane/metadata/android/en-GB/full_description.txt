@@ -1,0 +1,41 @@
+iCare is a free and open-source (FOSS) hospital management website. It gives hospital administrators, doctors and patients separate accounts and dashboards. You host it yourself and use it in a web browser on a computer or phone.
+
+Administrators can:
+- Add, approve, update and remove doctors.
+- Admit, approve, update, discharge and remove patients.
+- Set a new password for doctors and patients.
+- Book, approve and reject appointments.
+- See the specialisation of every doctor.
+- Create an invoice when a patient is discharged and download it as a PDF.
+
+Doctors can:
+- Apply to join the hospital and sign in once approved.
+- See and search the patients assigned to them.
+- See their appointments and delete the ones they have attended.
+- See their discharged patients.
+
+Patients can:
+- Sign up and use the site once approved.
+- See their doctor's details and search for doctors.
+- Book an appointment for a date and time and check whether it is approved.
+- Take their health record with them in the open HL7 FHIR format.
+- View and download their invoice after discharge.
+
+Everyone can:
+- Get appointment reminders on the dashboard, by email or in a calendar application.
+- Download their data and change their password.
+- Choose a light or dark theme or follow the device.
+- Read what's new, the privacy policy and the licence in the settings.
+
+The site owner can:
+- Save everything in one .backup file and import it again.
+- Choose any currency for invoices.
+- Exchange records with other health systems as HL7 FHIR R4 or HL7 v2 files.
+
+Free and private:
+- No trackers, adverts or accounts with other companies.
+- Nothing is loaded from other websites, so it works without internet access.
+- Profile pictures are shown only to the people who may see them.
+- Works with any email provider.
+
+iCare is a learning project, not certified medical software. Do not use it for real patient records.

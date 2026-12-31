@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026-2027 ASPTechnologies Incorporation
+# SPDX-License-Identifier: MIT
+
+# Measures how much of iCare's own code the tests run. CI fails below the limit.
+[run]
+branch = True
+source = hospital, iCare
+omit =
+    */migrations/*
+    hospital/test*.py
+    iCare/asgi.py
+    iCare/wsgi.py
+
+[report]
+show_missing = True
+fail_under = 95

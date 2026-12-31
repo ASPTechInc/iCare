@@ -1,0 +1,2 @@
+# Run everything CI checks before the code leaves this computer
+npm run verify

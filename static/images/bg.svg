@@ -1,0 +1,23 @@
+<!-- SPDX-FileCopyrightText: 2026-2027 ASPTechnologies Incorporation -->
+<!-- SPDX-License-Identifier: MIT -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a9cfe0" />
+      <stop offset="1" stop-color="#5b9dbd" />
+    </linearGradient>
+    <path id="plus" d="M-10-30h20v20h20v20h-20v20h-20v-20h-20v-20h20z" />
+  </defs>
+  <rect width="1200" height="530" fill="url(#sky)" />
+  <g fill="#fff" fill-opacity=".22">
+    <use href="#plus" transform="translate(110 100) scale(1.6)" />
+    <use href="#plus" transform="translate(1080 110) scale(2.2)" />
+    <use href="#plus" transform="translate(930 440) scale(1.3)" />
+    <use href="#plus" transform="translate(270 450) scale(.9)" />
+    <use href="#plus" transform="translate(620 60) scale(.8)" />
+  </g>
+  <path
+    d="M0 285h130l20-30 25 60 35-95 35 140 25-75h690M1070 285h130"
+    fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M1015 335c-70-45-60-100-25-100 15 0 25 15 25 25 0-10 10-25 25-25 35 0 45 55-25 100z" fill="#d9414e" />
+</svg>

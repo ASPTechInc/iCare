@@ -1,0 +1,78 @@
+/* SPDX-FileCopyrightText: 2026-2027 ASPTechnologies Incorporation */
+/* SPDX-License-Identifier: MIT */
+
+/* Text pages, such as settings and the privacy policy */
+.text-page p,
+.text-page li {
+  text-align: start;
+}
+.text-page a:not(.btn) {
+  color: var(--bs-link-color);
+  text-decoration: underline;
+}
+.text-page pre {
+  white-space: pre-wrap;
+}
+.text-page summary {
+  font-size: 1.25rem;
+}
+
+/* The home page makes every button as wide as its card */
+.navbar-toggler {
+  width: auto;
+  background-color: transparent;
+}
+
+/* Wide tables scroll inside their box */
+.card:has(.table) {
+  overflow-x: auto;
+}
+
+/* Tables scroll sideways on phones instead of making the whole page wider */
+@media (max-width: 767px) {
+  .card > .table {
+    display: block;
+    overflow-x: auto;
+  }
+  .btnSubmit {
+    width: auto !important;
+    padding: 0.5rem 1.5rem !important;
+  }
+}
+
+/* Dark theme. Bootstrap does most of it; these are the colours iCare's own pages set. */
+[data-bs-theme="dark"] body {
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+}
+[data-bs-theme="dark"] .menu {
+  background: #24573f;
+}
+[data-bs-theme="dark"] .navbar {
+  background: #1c4468 !important;
+}
+[data-bs-theme="dark"] .jumbotron {
+  background-blend-mode: multiply;
+}
+[data-bs-theme="dark"] .invoice-box,
+[data-bs-theme="dark"] .invoice-box table td.title {
+  color: var(--bs-body-color) !important;
+  border-color: var(--bs-border-color);
+}
+[data-bs-theme="dark"] .invoice-box table tr.heading td {
+  background: var(--bs-tertiary-bg);
+  border-color: var(--bs-border-color);
+}
+[data-bs-theme="dark"] .invoice-box table tr.item td,
+[data-bs-theme="dark"] .invoice-box table tr.total td:nth-child(2),
+[data-bs-theme="dark"] .form-content {
+  border-color: var(--bs-border-color);
+}
+[data-bs-theme="dark"] .btn-outline-primary {
+  --bs-btn-color: #8bb9fe;
+  --bs-btn-border-color: #8bb9fe;
+}
+[data-bs-theme="dark"] .btn-outline-success {
+  --bs-btn-color: #75b798;
+  --bs-btn-border-color: #75b798;
+}

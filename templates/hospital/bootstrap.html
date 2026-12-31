@@ -1,0 +1,11 @@
+{% load static %}
+<link rel="icon" type="image/svg+xml" href="{% static 'images/icon.svg' %}">
+{# The styles, icons and scripts every page uses. iCare serves them itself, so pages never contact other companies. #}
+{# See "Upgrading dependencies" in docs/DEVELOPER_NOTES.md for how to update static/vendor/. #}
+<link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+<link rel="stylesheet" href="{% static 'vendor/fontawesome/css/v4-shims.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/theme.css' %}">
+<script src="{% static 'js/theme.js' %}"></script>
+<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}" defer></script>
+<script src="{% static 'js/confirm.js' %}" defer></script>

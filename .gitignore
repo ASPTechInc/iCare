@@ -4,32 +4,29 @@
 *.pyc
 __pycache__
 db.sqlite3
+db.sqlite3-journal
 media
+# Uploaded profile pictures and backups: personal data, never commit them
+/media/
+/static/profile_pic/
+/backups/
+*.backup
 
 # Backup files #
 *.bak
 
 # If you are using PyCharm #
-.idea/**/workspace.xml
-.idea/**/tasks.xml
-.idea/dictionaries
-.idea/**/dataSources/
-.idea/**/dataSources.ids
-.idea/**/dataSources.xml
-.idea/**/dataSources.local.xml
-.idea/**/sqlDataSources.xml
-.idea/**/dynamic.xml
-.idea/**/uiDesigner.xml
-.idea/**/gradle.xml
-.idea/**/libraries
-*.iws /out/
+.idea/
+*.iws
+/out/
 
 # Python #
 *.py[cod]
 *$py.class
 
 # Distribution / packaging
-.Python build/
+.Python
+build/
 develop-eggs/
 dist/
 downloads/
@@ -75,8 +72,14 @@ celerybeat-schedule.*
 # SageMath parsed files
 *.sage.py
 
-# Environments
+# Docker Compose settings for one computer
+compose.override.yaml
+
+# Environments and secrets
 .env
+.env.*
+!.env.example
+.secrets
 .venv
 env/
 venv/
@@ -90,6 +93,9 @@ venv.bak/
 # mypy
 .mypy_cache/
 
+# Ruff
+.ruff_cache/
+
 # Sublime Text #
 *.tmlanguage.cache
 *.tmPreferences.cache
@@ -100,11 +106,11 @@ venv.bak/
 # sftp configuration file
 sftp-config.json
 
-# Package control specific files Package
-Control.last-run
-Control.ca-list
-Control.ca-bundle
-Control.system-ca-bundle
+# Package control specific files
+Package Control.last-run
+Package Control.ca-list
+Package Control.ca-bundle
+Package Control.system-ca-bundle
 GitHub.sublime-settings
 
 # Visual Studio Code #
@@ -114,3 +120,13 @@ GitHub.sublime-settings
 !.vscode/launch.json
 !.vscode/extensions.json
 .history
+
+# Node (git hooks and formatting) #
+node_modules/
+npm-debug.log*
+
+# Operating system files #
+.DS_Store
+Thumbs.db
+*~
+*.swp

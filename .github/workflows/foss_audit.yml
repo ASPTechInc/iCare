@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026-2027 ASPTechnologies Incorporation
+# SPDX-License-Identifier: MIT
+
+# Checks that iCare stays free and open source: every Python package it installs has an
+# accepted licence and every file in the repository states its copyright and licence.
+name: FOSS compliance audit
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  schedule:
+    # Weekly, to catch changes in upstream dependencies
+    - cron: "0 0 * * 0"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirement*.txt
+
+      - name: Install dependencies
+        run: pip install -r requirement-dev.txt
+
+      - name: Run FOSS audit script
+        run: bash scripts/foss_audit.sh
+
+      - name: Check REUSE licensing compliance
+        run: pipx run reuse lint

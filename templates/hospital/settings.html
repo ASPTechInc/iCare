@@ -1,0 +1,114 @@
+{% extends base_template %}
+{% load widget_tweaks %}
+
+{% block content %}
+<br><br><br>
+<div class="container text-page pb-4">
+  <h1 class="h2">Settings and about</h1>
+  {% include "hospital/messages.html" %}
+
+  <section class="card border-primary mb-3">
+    <h2 class="h6 card-header text-bg-primary mb-0">Theme</h2>
+    <div class="card-body">
+      <div class="btn-group" role="group" aria-label="Theme">
+        <input type="radio" class="btn-check" name="theme" id="theme-system" value="system" autocomplete="off" checked>
+        <label class="btn btn-outline-primary" for="theme-system">System</label>
+        <input type="radio" class="btn-check" name="theme" id="theme-light" value="light" autocomplete="off">
+        <label class="btn btn-outline-primary" for="theme-light">Light</label>
+        <input type="radio" class="btn-check" name="theme" id="theme-dark" value="dark" autocomplete="off">
+        <label class="btn btn-outline-primary" for="theme-dark">Dark</label>
+      </div>
+      <p class="mt-2 mb-0">System follows your device. The choice stays in this browser.</p>
+    </div>
+  </section>
+
+  {# Only the site owner sees these. The views check it again, so hiding them is not the protection. #}
+  {% if is_owner %}
+  <section class="card border-primary mb-3">
+    <h2 class="h6 card-header text-bg-primary mb-0">Currency</h2>
+    <form method="post" action="{% url 'currency' %}" class="card-body">
+      {% csrf_token %}
+      <label class="form-label" for="{{ currency_form.currency.id_for_label }}">Currency of new invoices. Existing ones keep theirs.</label>
+      <div class="mb-2">{% render_field currency_form.currency class="form-select" %}</div>
+      <button type="submit" class="btn btn-primary w-auto">Save</button>
+    </form>
+  </section>
+
+  <section class="card border-primary mb-3" id="records">
+    <h2 class="h6 card-header text-bg-primary mb-0">Exchange records with other systems</h2>
+    <div class="card-body">
+      <p>Open health data formats that other hospital systems can read. The files hold health data and are not encrypted.</p>
+      <form method="post" action="{% url 'export-records' 'fhir' %}" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary w-auto mb-2">Export as HL7 FHIR R4</button>
+      </form>
+      <form method="post" action="{% url 'export-records' 'hl7v2' %}" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary w-auto mb-2">Export patients as HL7 v2</button>
+      </form>
+      <form method="post" action="{% url 'import-records' %}" enctype="multipart/form-data" class="mt-3">
+        {% csrf_token %}
+        <label class="form-label" for="records-file">Import an HL7 FHIR (.json) or HL7 v2 (.hl7) file. It adds people and appointments and changes nothing that is already here.</label>
+        <div class="mb-2">{% render_field exchange_form.file id="records-file" %}</div>
+        <button type="submit" class="btn btn-primary w-auto">Import records</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="card border-primary mb-3">
+    <h2 class="h6 card-header text-bg-primary mb-0">Backup</h2>
+    <div class="card-body">
+      <p>A .backup file holds every account, record and profile picture. It is not encrypted, so keep it somewhere safe.</p>
+      <form method="post" action="{% url 'download-backup' %}" class="mb-4">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary w-auto">Download backup</button>
+      </form>
+      <form method="post" action="{% url 'import-backup' %}" enctype="multipart/form-data" data-confirm="Replace ALL accounts and records with the ones in this backup?">
+        {% csrf_token %}
+        <label class="form-label" for="{{ import_form.file.id_for_label }}">Import a .backup file. It replaces everything on this website. The current data is saved on the server first.</label>
+        <div class="mb-2">{{ import_form.file }}</div>
+        <button type="submit" class="btn btn-danger w-auto">Import backup</button>
+      </form>
+    </div>
+  </section>
+
+  {% if self_update %}
+  <section class="card border-primary mb-3">
+    <h2 class="h6 card-header text-bg-primary mb-0">Updates</h2>
+    <div class="card-body">
+      <form method="post" action="{% url 'auto-update' %}" class="mb-3">
+        {% csrf_token %}
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input" type="checkbox" role="switch" id="auto-update" name="auto_update"{% if site.auto_update %} checked{% endif %}>
+          <label class="form-check-label" for="auto-update">Install new versions automatically</label>
+        </div>
+        <button type="submit" class="btn btn-outline-primary w-auto">Save</button>
+      </form>
+      <p>When this is on, iCare installs a new version as soon as a check finds one. It checks when it starts with Docker and
+        when you press the button. Checking asks GitHub for the newest version and sends nothing about this hospital.</p>
+      <form method="post" action="{% url 'check-updates' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary w-auto">Check for updates</button>
+        {% if 'is available' in site.update_message %}<button type="submit" name="install" value="yes" class="btn btn-success w-auto">Install update</button>{% endif %}
+      </form>
+      {% if site.update_message %}<p class="mt-3 mb-0" role="status">{{ site.update_message }} <small>({{ site.update_checked }})</small></p>{% endif %}
+    </div>
+  </section>
+  {% endif %}
+  {% endif %}
+
+  <section class="card border-primary mb-3">
+    <h2 class="h6 card-header text-bg-primary mb-0">About</h2>
+    <div class="card-body">
+      <p>iCare {{ version }}, a free and open source hospital management website.</p>
+      <ul class="mb-0">
+        <li><a href="{% url 'whats-new' %}">What's new</a></li>
+        <li><a href="{% url 'privacy-policy' %}">Privacy policy</a></li>
+        <li><a href="{% url 'free-software' %}">Licence</a></li>
+        <li><a href="{{ source_url }}">Source code</a> (GitHub)</li>
+        <li><a href="{{ report_url }}">Report a problem</a> (GitHub)</li>
+      </ul>
+    </div>
+  </section>
+</div>
+{% endblock content %}

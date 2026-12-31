@@ -1,0 +1,17 @@
+{% extends base_template %}
+
+{% block content %}
+<br><br><br>
+<div class="container text-page pb-4">
+  <p><a href="{% url 'settings' %}">Settings and about</a></p>
+  <h1 class="h2">What's new</h1>
+  {% for item in versions %}
+  <details class="my-3"{% if forloop.first %} open{% endif %}>
+    <summary>{{ item.version }}</summary>
+    {{ item.html }}
+  </details>
+  {% empty %}
+  <p>This copy of iCare came without its list of changes.</p>
+  {% endfor %}
+</div>
+{% endblock content %}

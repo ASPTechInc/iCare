@@ -2,9 +2,6 @@
 {% block content %}
 
 <head>
-  <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-  <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
-  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
 
   <style media="screen">
     a:link {
@@ -21,21 +18,21 @@
   </style>
 </head>
 <!--
-Developed By : Sherida Providence
-GitHub: https://github.com/Sherida101
-YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
+Developed By : ASPTechnologies Incorporation
+GitHub: https://github.com/ASPTechInc
 -->
 <div class="container">
-  <div class="panel panel-primary">
-    <div class="panel-heading">
-      <h6 class="panel-title">Your Appointments</h6>
+  <div class="card border-primary mb-3">
+    <div class="card-header text-bg-primary">
+      <h6 class="card-title mb-0">Your Appointments</h6>
     </div>
     <table class="table table-hover" id="dev-table">
       <thead>
         <tr>
           <th>Doctor Name</th>
           <th>Description</th>
-          <th>Date</th>
+          <th>Date and time</th>
+          <th>Calendar</th>
           <th>Status</th>
         </tr>
       </thead>
@@ -43,11 +40,12 @@ YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
       <tr>
         <td> {{a.doctorName}}</td>
         <td>{{a.description}}</td>
-        <td>{{a.appointmentDate}}</td>
+        <td>{{ a.startsAt|date:"j M Y, H:i"|default:"Not set" }}</td>
+        <td>{% if a.status and a.startsAt %}<a class="btn btn-outline-primary btn-sm w-auto" href="{% url 'appointment-calendar' a.id %}" style="color:var(--bs-link-color);" title="Add to calendar" aria-label="Add to calendar"><i class="fa fa-calendar table-icon" aria-hidden="true"></i></a>{% endif %}</td>
         {%if a.status%}
-        <td> <span class="label label-primary">Confirmed</span></td>
+        <td> <span class="badge text-bg-primary">Confirmed</span></td>
         {% else %}
-        <td> <span class="label label-success">Pending</span></td>
+        <td> <span class="badge text-bg-success">Pending</span></td>
         {% endif %}
       </tr>
       {% endfor %}
@@ -55,9 +53,8 @@ YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
   </div>
 </div>
 <!--
-Developed By : Sherida Providence
-GitHub: https://github.com/Sherida101
-YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
+Developed By : ASPTechnologies Incorporation
+GitHub: https://github.com/ASPTechInc
 -->
 
 {% endblock content %}

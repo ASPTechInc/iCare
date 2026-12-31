@@ -1,10 +1,11 @@
 {% extends 'hospital/patient_base.html' %}
+{% load money %}
 {% load static %}
 {% block content %}
 
 <head>
   <meta charset="utf-8">
-  <title>A simple, clean, and responsive HTML invoice template</title>
+  <title>A simple, clean and responsive HTML invoice template</title>
 
   <style>
     .invoice-box {
@@ -141,7 +142,7 @@
             <td>
               Patient Name : {{patientName}}<br>
               Patient Mobile : {{mobile}}<br>
-              Patient Addres : {{address}}<br>
+              Patient Address : {{address}}<br>
             </td>
 
             <td>
@@ -185,7 +186,7 @@
       </td>
 
       <td>
-        {{roomCharge}}
+        {{ roomCharge|money:currency }}
       </td>
     </tr>
 
@@ -195,7 +196,7 @@
       </td>
 
       <td>
-        {{doctorFee}}
+        {{ doctorFee|money:currency }}
       </td>
     </tr>
 
@@ -205,7 +206,7 @@
       </td>
 
       <td>
-        {{medicineCost}}
+        {{ medicineCost|money:currency }}
       </td>
     </tr>
 
@@ -215,7 +216,7 @@
       </td>
 
       <td>
-        {{OtherCharge}}
+        {{ OtherCharge|money:currency }}
       </td>
     </tr>
 
@@ -223,7 +224,7 @@
       <td></td>
 
       <td>
-        Total Rupees : {{total}}
+        Total : {{ total|money:currency }}
       </td>
     </tr>
 
@@ -239,12 +240,11 @@
 {%else%}
 <h5 style="text-align:center;">You Are Not Discharged By Hospital !</h5>
 <h5 style="text-align:center;">Your Treatment Is Going On !</h5><br><br>
-<h6 style="text-align:center;">When You Will Be Discahrged. You Can Download Invoice.</h6>
+<h6 style="text-align:center;">When You Will Be Discharged. You Can Download Invoice.</h6>
 {%endif%}
 <!--
-Developed By : Sherida Providence
-GitHub: https://github.com/Sherida101
-YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
+Developed By : ASPTechnologies Incorporation
+GitHub: https://github.com/ASPTechInc
 -->
 <br><br><br><br><br><br><br><br>
 {% endblock content %}

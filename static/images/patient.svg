@@ -1,0 +1,17 @@
+<!-- SPDX-FileCopyrightText: 2026-2027 ASPTechnologies Incorporation -->
+<!-- SPDX-License-Identifier: MIT -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><clipPath id="round"><circle cx="64" cy="64" r="62" /></clipPath></defs>
+  <circle cx="64" cy="64" r="62" fill="#fde8d0" />
+  <g clip-path="url(#round)">
+    <path d="M18 128c0-28 16-42 36-44h20c20 2 36 16 36 44z" fill="#8fc1e3" />
+    <path d="M52 84l12 14 12-14" fill="none" stroke="#fff" stroke-width="4" />
+    <g fill="#fff" opacity=".7"><circle cx="36" cy="108" r="3" /><circle cx="50" cy="118" r="3" /><circle cx="78" cy="118" r="3" /><circle cx="92" cy="108" r="3" /></g>
+    <path d="M54 66h20v18a10 10 0 0 1-20 0z" fill="#f0c39c" />
+    <path d="M54 72c6 5 14 5 20 0v5c-6 5-14 5-20 0z" fill="#000" opacity=".12" />
+    <ellipse cx="64" cy="50" rx="20" ry="23" fill="#f0c39c" />
+    <path d="M43 46c0-17 9-26 21-26s21 9 21 26c-13-5-29-5-42 0z" fill="#8a5a34" />
+    <path d="M43 40c13-6 29-6 42 0v8c-13-6-29-6-42 0z" fill="#fff" />
+    <path d="M68 38h8v8h-8z" fill="#e3e9ec" />
+  </g>
+</svg>

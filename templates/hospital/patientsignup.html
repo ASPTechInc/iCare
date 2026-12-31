@@ -33,7 +33,8 @@
       margin-bottom: 2%;
     }
 
-    .form-control {
+    .form-control,
+    .form-select {
       border-radius: 1.5rem;
     }
 
@@ -64,6 +65,8 @@
   <!--- signup page for patient by admin(sumit)  ---------->
   <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
+  {% include "hospital/form_errors.html" with form=userForm %}
+  {% include "hospital/form_errors.html" with form=patientForm %}
     <div class="container register-form">
       <div class="form">
         <div class="note">
@@ -73,34 +76,34 @@
         <div class="form-content">
           <div class="row">
             <div class="col-md-6">
-              <div class="form-group">
-                {% render_field userForm.first_name class="form-control" placeholder="First Name" %}
+              <div class="mb-3">
+                {% render_field userForm.first_name class="form-control" placeholder="First Name" aria-label="First Name" %}
               </div>
-              <div class="form-group">
-                {% render_field userForm.username class="form-control" placeholder="Username" %}
+              <div class="mb-3">
+                {% render_field userForm.username class="form-control" placeholder="Username" aria-label="Username" %}
               </div>
-              <div class="form-group">
-                {% render_field patientForm.address class="form-control" placeholder="Address" %}
+              <div class="mb-3">
+                {% render_field patientForm.address class="form-control" placeholder="Address" aria-label="Address" %}
               </div>
-              <div class="form-group">
-                {% render_field patientForm.symptoms class="form-control" placeholder="Symptoms" %}
+              <div class="mb-3">
+                {% render_field patientForm.symptoms class="form-control" placeholder="Symptoms" aria-label="Symptoms" %}
               </div>
-              <div class="form-group">
-                {% render_field patientForm.profile_pic required="required" class="form-control" placeholder="Profile Picture" %}
+              <div class="mb-3">
+                {% render_field patientForm.profile_pic required="required" class="form-control" placeholder="Profile Picture" aria-label="Profile Picture" %}
               </div>
             </div>
             <div class="col-md-6">
-              <div class="form-group">
-                {% render_field userForm.last_name class="form-control" placeholder="Last Name" %}
+              <div class="mb-3">
+                {% render_field userForm.last_name class="form-control" placeholder="Last Name" aria-label="Last Name" %}
               </div>
-              <div class="form-group">
-                {% render_field userForm.password class="form-control" placeholder="Password" %}
+              <div class="mb-3">
+                {% render_field userForm.password class="form-control" placeholder="Password" aria-label="Password" %}
               </div>
-              <div class="form-group">
-                {% render_field patientForm.mobile class="form-control" pattern="[6789][0-9]{9}" placeholder="Mobile Number" %}
+              <div class="mb-3">
+                {% render_field patientForm.mobile class="form-control" pattern="[+]?[0-9 ()\-]{7,20}" placeholder="Mobile Number" aria-label="Mobile Number" %}
               </div>
-              <div class="form-group">
-                {% render_field patientForm.assignedDoctorId class="form-control" placeholder="Doctor" %}
+              <div class="mb-3">
+                {% render_field patientForm.assignedDoctorId class="form-select" placeholder="Doctor" aria-label="Doctor" %}
               </div>
 
             </div>
@@ -116,9 +119,8 @@
   {% include "hospital/footer.html" %}
 </body>
 <!--
-Developed By : Sherida Providence
-GitHub: https://github.com/Sherida101
-YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
+Developed By : ASPTechnologies Incorporation
+GitHub: https://github.com/ASPTechInc
 -->
 
 </html>

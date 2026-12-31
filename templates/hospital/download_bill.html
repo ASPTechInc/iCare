@@ -1,3 +1,5 @@
+{% load money %}
+{# The PDF invoice. xhtml2pdf understands only simple HTML and CSS, so it has separate styles. #}
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 
@@ -5,6 +7,11 @@
 <head>
   <meta charset="utf-8">
   <style>
+    /* Noto Sans: the PDF's built-in fonts leave letters such as Ł or Ж blank */
+    @font-face { font-family: Invoice; src: url("{{ font_folder }}/NotoSans-Regular.ttf"); }
+    @font-face { font-family: Invoice; font-weight: bold; src: url("{{ font_folder }}/NotoSans-Bold.ttf"); }
+    body { font-family: Invoice; }
+
     @page {
       size: A4;
       margin: 1cm;
@@ -26,7 +33,7 @@
       box-shadow: 0 0 10px rgba(0, 0, 0, .15);
       font-size: 16px;
       line-height: 24px;
-      font-family: 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
+      font-family: Invoice;
       color: #555;
     }
 
@@ -99,7 +106,7 @@
     /** RTL **/
     .rtl {
       direction: rtl;
-      font-family: Tahoma, 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
+      font-family: Invoice;
     }
 
     .rtl table {
@@ -143,7 +150,7 @@
               <td>
                 Patient Name : {{patientName}}<br>
                 Patient Mobile : {{mobile}}<br>
-                Patient Addres : {{address}}<br>
+                Patient Address : {{address}}<br>
               </td>
 
               <td>
@@ -179,11 +186,11 @@
             <tr>
               <td>
                 Charges :<br><br>
-                Room Charge of {{daySpent}} Days : {{roomCharge}}<br>
-                Doctor Fee : {{doctorFee}}<br>
-                Medicine Cost : {{medicineCost}}<br>
-                Other Charge : {{OtherCharge}} <br><br>
-                &nbsp &nbsp &nbsp &nbsp &nbsp Total Rupees : {{total}}
+                Room Charge of {{daySpent}} Days : {{ roomCharge|money:currency }}<br>
+                Doctor Fee : {{ doctorFee|money:currency }}<br>
+                Medicine Cost : {{ medicineCost|money:currency }}<br>
+                Other Charge : {{ OtherCharge|money:currency }} <br><br>
+                &nbsp &nbsp &nbsp &nbsp &nbsp Total : {{ total|money:currency }}
               </td>
             </tr>
           </table>
@@ -195,9 +202,8 @@
   </div>
 </body>
 <!--
-Developed By : Sherida Providence
-GitHub: https://github.com/Sherida101
-YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
+Developed By : ASPTechnologies Incorporation
+GitHub: https://github.com/ASPTechInc
 -->
 
 </html>

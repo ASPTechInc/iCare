@@ -1,0 +1,5 @@
+# Everything needed to test, lint and audit the project.
+-r requirement.txt
+coverage==7.18.1
+pip-licenses==6.0.2
+ruff==0.17.8

@@ -1,0 +1,12 @@
+# Generated, vendored or third-party content that Prettier must not rewrite.
+.venv/
+node_modules/
+package-lock.json
+htmlcov/
+LICENSES/
+fastlane/
+# Prettier does not understand Django template tags.
+templates/
+static/
+# Markdown is hand-wrapped prose; leave it alone.
+*.md

@@ -1,0 +1,13 @@
+{# Reminds of the appointments in the next seven days. Needs: upcoming, and with ("doctor" or "patient") #}
+{% if upcoming %}
+<div class="container">
+  <div class="alert alert-info" role="status">
+    <strong>Coming up</strong>
+    <ul class="mb-0">
+      {% for a in upcoming %}
+      <li>{{ a.startsAt|date:"l j F, H:i" }} with {% if with == "doctor" %}Dr {{ a.doctorName }}{% else %}{{ a.patientName }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endif %}

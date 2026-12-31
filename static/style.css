@@ -1,3 +1,6 @@
+/* The green sidebar of logged-in pages. Its colours in the dark theme are in css/theme.css. */
+
+/* Room for the sidebar, which stays in place while the page scrolls */
 body {
 
   padding-left: 240px;
@@ -49,16 +52,16 @@ main {
   cursor: pointer;
 }
 .menu ul li.icon-dashboard {
-  background-image: url("http://www.entypo.com/images//gauge.svg");
+  background-image: url("images/icons/gauge.svg");
 }
 .menu ul li.icon-customers {
-  background-image: url("http://www.entypo.com/images//briefcase.svg");
+  background-image: url("images/icons/briefcase.svg");
 }
 .menu ul li.icon-users {
-  background-image: url("http://www.entypo.com/images//users.svg");
+  background-image: url("images/icons/users.svg");
 }
 .menu ul li.icon-calendar {
-  background-image: url("http://www.entypo.com/images//calendar.svg");
+  background-image: url("images/icons/calendar.svg");
 }
 
 .menu ul li:hover {
@@ -67,6 +70,7 @@ main {
 .menu ul li:focus {
   outline: none;
 }
+/* Tablets: icons only, and the name of each link appears when pointing at it */
 @media screen and (max-width: 900px) and (min-width: 400px) {
   body {
     padding-left: 90px;
@@ -131,6 +135,7 @@ main {
     transform: translate3d(0px, -50%, 0);
   }
 }
+/* Phones: the sidebar hides off the left edge and slides in when its button is tapped */
 @media screen and (max-width: 400px) {
   body {
     padding-left: 0;

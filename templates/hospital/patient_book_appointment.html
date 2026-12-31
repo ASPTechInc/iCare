@@ -23,7 +23,8 @@
       margin-bottom: 2%;
     }
 
-    .form-control {
+    .form-control,
+    .form-select {
       border-radius: 1.5rem;
     }
 
@@ -42,23 +43,14 @@
     }
   </style>
 
-  <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-  <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
-  <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 </head>
 <br><br>
-{% if message %}
-<script>
-  var a = "{{message}}";
-  alert(a);
-</script>
-
-{% endif %}
 
 
 <!------ add appointment page by patient(sumit)  ---------->
 <form method="post">
   {% csrf_token %}
+  {% include "hospital/form_errors.html" with form=appointmentForm %}
   <div class="container register-form">
     <div class="form">
       <div class="note">
@@ -67,11 +59,15 @@
       <div class="form-content">
         <div class="row">
           <div class="col-md-12">
-            <div class="form-group">
-              {% render_field appointmentForm.description class="form-control" placeholder="Description" %}
+            <div class="mb-3">
+              {% render_field appointmentForm.description class="form-control" placeholder="Description" aria-label="Description" %}
             </div>
-            <div class="form-group">
-              {% render_field appointmentForm.doctorId class="form-control" placeholder="doctor" %}
+            <div class="mb-3">
+              <label class="form-label" for="{{ appointmentForm.startsAt.id_for_label }}">Date and time</label>
+              {% render_field appointmentForm.startsAt class="form-control" %}
+            </div>
+            <div class="mb-3">
+              {% render_field appointmentForm.doctorId class="form-select" placeholder="doctor" aria-label="Doctor" %}
             </div>
             
 
@@ -86,9 +82,8 @@
   </div>
 </form>
 <!--
-Developed By : Sherida Providence
-GitHub: https://github.com/Sherida101
-YouTube : https://www.youtube.com/channel/UCobAZ9eizOU77HaEoLn0jHA
+Developed By : ASPTechnologies Incorporation
+GitHub: https://github.com/ASPTechInc
 -->
 
 

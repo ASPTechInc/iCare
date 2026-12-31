@@ -1,0 +1,12 @@
+# Ruff checks and formats the Python code. Run `npm run lint` to check, `npm run lint:fix` to fix.
+line-length = 120
+target-version = "py312"
+# Django writes these and a migration must not change once it is released
+extend-exclude = ["hospital/migrations"]
+
+[lint]
+# Mistakes (E, F, B), whitespace (W), import order (I) and outdated Python (UP)
+select = ["E4", "E7", "E9", "F", "W", "B", "I", "UP"]
+
+[format]
+quote-style = "preserve"

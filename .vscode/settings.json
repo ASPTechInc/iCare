@@ -1,0 +1,20 @@
+{
+  // iCare has no Java. These keep the Java extension from scanning the project and using memory.
+  // To turn it off completely here: Extensions > the Java extension > Disable (Workspace).
+  "java.server.launchMode": "LightWeight",
+  "java.import.gradle.enabled": false,
+  "java.import.maven.enabled": false,
+  "java.autobuild.enabled": false,
+
+  // Large folders that nobody edits
+  "files.watcherExclude": {
+    "**/.venv/**": true,
+    "**/node_modules/**": true,
+    "**/static/vendor/**": true
+  },
+  "search.exclude": {
+    "**/static/vendor/**": true,
+    "package-lock.json": true
+  },
+  "python.analysis.exclude": ["**/.venv", "**/node_modules", "**/static"]
+}
