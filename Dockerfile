@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 # Runs iCare for development. Start it with: docker compose up
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 
