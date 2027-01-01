@@ -144,6 +144,17 @@ Ideas for later versions. [Contributions](CONTRIBUTING.md) are welcome.
 
 The people in the screenshots are made up.
 
+After changing the website, retake them and those of the store listing with one command:
+
+```bash
+npm run screenshots
+```
+
+It runs the website with a made-up hospital in a temporary folder, so your database is not used. It needs
+Node.js 22, Chrome or Chromium, `pdftoppm` (from Poppler) and the packages in `requirement.txt`. The pages are
+listed in [`scripts/screenshots.mjs`](scripts/screenshots.mjs) and the hospital is in
+[`scripts/example_hospital.py`](scripts/example_hospital.py).
+
 ### Public pages
 
 |                            **Homepage**                            |                              **About us**                              |                              **Contact us**                              |                              **Doctor sign-up**                             |
@@ -259,7 +270,7 @@ static/vendor/           Bootstrap, Font Awesome and Noto Sans, served by iCare 
 assets/                  Logo and screenshots for this README
 docs/                    Developer notes and other FOSS projects
 fastlane/                Store-style descriptions
-scripts/                 FOSS licence audit and a helper for the npm scripts
+scripts/                 FOSS licence audit, screenshots and a helper for the npm scripts
 .github/                 Issue and pull request templates, CI and release workflows
 .husky/                  Git hooks
 ```

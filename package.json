@@ -18,6 +18,7 @@
     "format:check": "prettier --check .",
     "licenses": "bash scripts/foss_audit.sh",
     "test": "sh scripts/python.sh manage.py test",
+    "screenshots": "node scripts/screenshots.mjs",
     "verify": "npm run format:check && npm run lint && npm run check && npm run licenses && npm test"
   },
   "lint-staged": {
